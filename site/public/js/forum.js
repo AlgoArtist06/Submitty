@@ -1125,11 +1125,9 @@ function saveScrollLocationOnRefresh(id) {
     $(element).scroll(() => {
         sessionStorage.setItem(`${id}_scrollTop`, $(element).scrollTop());
     });
-    $(document).ready(() => {
-        if (sessionStorage.getItem(`${id}_scrollTop`) !== null) {
-            $(element).scrollTop(sessionStorage.getItem(`${id}_scrollTop`));
-        }
-    });
+    if (sessionStorage.getItem(`${id}_scrollTop`) !== null) {
+        $(element).scrollTop(sessionStorage.getItem(`${id}_scrollTop`));
+    }
 }
 
 function checkAreYouSureForm() {
@@ -2582,7 +2580,7 @@ $(() => {
 // When the user uses tab navigation on the thread list, this function
 // helps to make sure the current thread is always visible on the page
 function scrollThreadListTo(element) {
-    $(element).get(0).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $(element).get(0).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // Only used by the posters and only on recent posts (60 minutes since posted)

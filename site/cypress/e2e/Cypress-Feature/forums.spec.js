@@ -664,3 +664,21 @@ describe('Should test Search functionality', () => {
         cy.get('#thread_list').contains('Course syllabus');
     });
 });
+
+describe('Should keep the thread list in place', () => {
+    it('Keeps the thread list scroll position after the page reloads', () => {
+        cy.login('instructor');
+        cy.visit(['sample', 'forum']);
+        cy.get('[data-testid="thread-list-item"]').eq(4).click();
+        cy.get('#thread_list .active').then(($thread) => {
+            const list = Cypress.$('#thread_list')[0];
+            const offset = $thread[0].getBoundingClientRect().top - list.getBoundingClientRect().top;
+            cy.get('#thread_list').scrollTo(0, Math.round(list.scrollTop + offset - 100));
+        });
+        cy.get('#thread_list').invoke('scrollTop').then((scrollTop) => {
+            cy.reload();
+            cy.get('#thread_list .active').should('be.visible');
+            cy.get('#thread_list').invoke('scrollTop').should('be.closeTo', scrollTop, 1);
+        });
+    });
+});
